@@ -1,0 +1,88 @@
+{% extends 'clientes/base_publica.html' %}
+{% load static %}
+
+{% block title %}TICUY · El Perú servido a tu mesa{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-media">
+    <img src="{% static 'clientes/img/lomo_saltado.png' %}" alt="Lomo saltado servido en TICUY" width="1400" height="900">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="shell hero-content">
+    <p class="eyebrow">Restaurante campestre · Perú</p>
+    <h1>El Perú,<br><em>servido a tu mesa.</em></h1>
+    <p class="hero-lead">Recetas que reconoces, producto de temporada y esa hospitalidad que convierte el almuerzo en sobremesa.</p>
+    <div class="button-row">
+      <a class="button button--primary" href="{% url 'clientes:reserva' %}">Quiero reservar</a>
+      <a class="button button--ghost" href="{% url 'clientes:carta' %}">Explorar la carta</a>
+    </div>
+    <dl class="hero-facts" aria-label="Información destacada">
+      <div><dt>Horario</dt><dd>Todos los días</dd></div>
+      <div><dt>Cocina</dt><dd>Peruana contemporánea</dd></div>
+      <div><dt>Servicio</dt><dd>Salón y terraza</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="shell split-intro">
+    <div>
+      <p class="eyebrow eyebrow--dark">Nuestra manera de cocinar</p>
+      <h2>Sabores con memoria,<br>presentados para hoy.</h2>
+    </div>
+    <div class="prose-large">
+      <p>TICUY recupera la identidad visual del portal cliente y la trae al corazón del sistema mejorado. Aquí la marca, la carta y la experiencia de reserva viven separadas de la operación interna.</p>
+      <a class="text-link" href="{% url 'clientes:carta' %}">Conoce todos los platos <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Favoritos de la casa</p>
+        <h2>Una carta que habla peruano.</h2>
+      </div>
+      <a class="text-link text-link--light" href="{% url 'clientes:carta' %}">Ver carta completa <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="feature-grid">
+      <article class="food-feature food-feature--large">
+        <img src="{% static 'clientes/img/ceviche.png' %}" alt="Ceviche clásico" loading="lazy">
+        <div class="food-feature__copy">
+          <span>Fresco · Del mar</span>
+          <h3>Ceviche clásico</h3>
+          <p>Pesca del día, limón, ají y el punto preciso de la casa.</p>
+        </div>
+      </article>
+      <article class="food-feature">
+        <img src="{% static 'clientes/img/aji_de_gallina.png' %}" alt="Ají de gallina" loading="lazy">
+        <div class="food-feature__copy">
+          <span>Tradición · Criollo</span>
+          <h3>Ají de gallina</h3>
+        </div>
+      </article>
+      <article class="food-feature">
+        <img src="{% static 'clientes/img/pisco_sour.png' %}" alt="Pisco sour" loading="lazy">
+        <div class="food-feature__copy">
+          <span>Bar · De autor</span>
+          <h3>Pisco sour</h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="experience-band">
+  <div class="shell experience-card">
+    <div>
+      <p class="eyebrow">Tu próxima mesa</p>
+      <h2>Un buen encuentro empieza con una reserva.</h2>
+      <p>Prepara los datos de tu visita y, si deseas, añade platos desde la carta. Guardaremos el borrador en este dispositivo mientras conectamos el servicio de reservas.</p>
+    </div>
+    <a class="button button--cream" href="{% url 'clientes:reserva' %}">Preparar mi visita</a>
+  </div>
+</section>
+{% endblock %}

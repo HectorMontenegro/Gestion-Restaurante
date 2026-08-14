@@ -1,0 +1,51 @@
+{% extends 'clientes/base_publica.html' %}
+{% load static %}
+
+{% block title %}Registro cliente · TICUY{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-page__banner">
+    <img src="{% static 'clientes/img/tequenos.png' %}" alt="Entrada de tequeños de la casa">
+    <div class="shell">
+      <p class="eyebrow">Comienza tu experiencia</p>
+      <h1>Crea tu perfil<br>de comensal.</h1>
+    </div>
+  </div>
+
+  <div class="shell form-page__body">
+    <div class="form-heading">
+      <div>
+        <p class="eyebrow eyebrow--dark">Datos de contacto</p>
+        <h2>Queremos conocerte.</h2>
+      </div>
+      <p>Estos campos anticipan el contrato de registro. Mientras la integración esté pendiente, sus valores no salen del navegador.</p>
+    </div>
+
+    {% include 'clientes/components/estado_integracion.html' with titulo='Registro en modo demostración' detalle='No se crea un usuario ni un perfil. El servicio futuro deberá validar identidad, consentimiento y credenciales.' only %}
+
+    <form class="customer-form" method="post" data-client-auth="register">
+      {% csrf_token %}
+      <fieldset>
+        <legend>Identidad</legend>
+        <div class="field-grid">
+          <label><span>Nombres</span><input name="nombres" autocomplete="given-name" required></label>
+          <label><span>Apellidos</span><input name="apellidos" autocomplete="family-name" required></label>
+          <label><span>DNI</span><input name="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 dígitos" required></label>
+          <label><span>Teléfono</span><input name="telefono" type="tel" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" placeholder="9 dígitos" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Cuenta</legend>
+        <div class="field-grid">
+          <label><span>Correo</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span>Contraseña</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        </div>
+      </fieldset>
+      <label class="check-field"><input type="checkbox" required><span>Acepto que TICUY use mis datos para gestionar reservas cuando el servicio sea habilitado.</span></label>
+      <button class="button button--primary" type="submit">Preparar mi cuenta</button>
+    </form>
+    <p class="auth-switch">¿Ya tienes cuenta? <a href="{% url 'clientes:acceso' %}">Ir al acceso</a></p>
+  </div>
+</section>
+{% endblock %}

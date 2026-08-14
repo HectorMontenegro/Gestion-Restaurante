@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16100c">
+  <meta name="description" content="TICUY, cocina peruana de origen. Consulta nuestra carta y prepara tu reserva.">
+  <title>{% block title %}TICUY · Cocina peruana{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'clientes/img/ticuy_logo_bg.png' %}">
+  <link rel="stylesheet" href="{% static 'clientes/css/portal.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body data-cart-storage="ticuy_cart" data-reservation-storage="ticuy_reservation_drafts">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="{% url 'index' %}" aria-label="TICUY, ir al inicio">
+        {% include 'clientes/components/marca.html' %}
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="public-navigation" data-nav-toggle>
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir navegación</span>
+      </button>
+
+      <nav class="public-nav" id="public-navigation" aria-label="Navegación principal" data-nav>
+        <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>Inicio</a>
+        <a href="{% url 'clientes:carta' %}" {% if request.resolver_match.url_name == 'carta' %}aria-current="page"{% endif %}>Carta</a>
+        <a href="{% url 'clientes:reserva' %}" {% if request.resolver_match.url_name == 'reserva' %}aria-current="page"{% endif %}>Reservar</a>
+        <a href="{% url 'clientes:mis_reservas' %}" {% if request.resolver_match.url_name == 'mis_reservas' %}aria-current="page"{% endif %}>Mis solicitudes</a>
+        <a class="nav-cart" href="{% url 'clientes:carrito' %}" aria-label="Ver carrito">
+          Carrito <span class="cart-count" data-cart-count>0</span>
+        </a>
+        <a class="nav-access" href="{% url 'clientes:acceso' %}">Acceso cliente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <a class="brand brand--footer" href="{% url 'index' %}">
+          {% include 'clientes/components/marca.html' %}
+        </a>
+        <p>Sabores peruanos, producto local y una mesa preparada para encontrarnos.</p>
+      </div>
+      <div>
+        <h2>Visítanos</h2>
+        <p>Atención todos los días<br>12:00 p. m. – 10:30 p. m.</p>
+      </div>
+      <div>
+        <h2>Enlaces</h2>
+        <a href="{% url 'clientes:carta' %}">Nuestra carta</a>
+        <a href="{% url 'clientes:reserva' %}">Solicitar reserva</a>
+        <a href="{% url 'login' %}">Acceso del equipo</a>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© <span data-current-year>2026</span> TICUY</span>
+      <span>Portal público de atención</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+  <script defer src="{% static 'clientes/js/portal.js' %}"></script>
+  <script defer src="{% static 'clientes/js/carrito.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'clientes/base_publica.html' %}
+{% load static %}
+
+{% block title %}Tu selección · TICUY{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--cart">
+  <div class="shell page-hero__content">
+    <p class="eyebrow">Tu selección</p>
+    <h1>Platos para compartir</h1>
+    <p>Ajusta las cantidades y lleva tu selección al borrador de reserva.</p>
+  </div>
+</section>
+
+<section class="section section--paper" data-cart-page>
+  <div class="shell">
+    <div class="cart-empty" data-cart-empty hidden>
+      <span class="empty-icon" aria-hidden="true">○</span>
+      <p class="eyebrow eyebrow--dark">Carrito vacío</p>
+      <h2>Todavía no elegiste platos.</h2>
+      <p>Recorre la carta y añade lo que te gustaría disfrutar durante tu visita.</p>
+      <a class="button button--dark" href="{% url 'clientes:carta' %}">Explorar la carta</a>
+    </div>
+
+    <div class="cart-layout" data-cart-content hidden>
+      <div>
+        <div class="section-heading section-heading--dark cart-heading">
+          <div>
+            <p class="eyebrow eyebrow--dark">Pedido previo</p>
+            <h2><span data-cart-page-count>0</span> productos</h2>
+          </div>
+          <button class="text-button" type="button" data-cart-clear>Vaciar carrito</button>
+        </div>
+        <div class="cart-lines" data-cart-lines></div>
+      </div>
+
+      <aside class="order-summary">
+        <p class="eyebrow eyebrow--dark">Resumen</p>
+        <h2>Total estimado</h2>
+        <dl>
+          <div><dt>Productos</dt><dd data-cart-summary-count>0</dd></div>
+          <div><dt>Subtotal</dt><dd>S/ <span data-cart-summary-total>0.00</span></dd></div>
+          <div><dt>Servicio</dt><dd>Por confirmar</dd></div>
+        </dl>
+        <div class="order-total"><span>Total</span><strong>S/ <span data-cart-summary-total>0.00</span></strong></div>
+        <a class="button button--primary button--block" href="{% url 'clientes:reserva' %}">Continuar con la reserva</a>
+        <p class="microcopy">La selección se guarda solo en este navegador. Aún no genera una comanda ni descuenta inventario.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

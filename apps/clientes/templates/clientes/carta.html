@@ -1,0 +1,48 @@
+{% extends 'clientes/base_publica.html' %}
+{% load static %}
+
+{% block title %}Carta · TICUY{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--menu">
+  <div class="shell page-hero__content">
+    <p class="eyebrow">Cocina peruana de origen</p>
+    <h1>Nuestra carta</h1>
+    <p>Platos generosos, ingredientes reconocibles y el sabor de una cocina hecha al momento.</p>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="shell" data-menu-app data-endpoint="{% url 'api_menu_catalogo' %}" data-assets-base="{% static 'clientes/img/' %}">
+    <div class="menu-toolbar">
+      <label class="search-field">
+        <span class="sr-only">Buscar en la carta</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.3-4.3m2.3-5.2A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z"/></svg>
+        <input type="search" placeholder="Buscar un plato o categoría" autocomplete="off" data-menu-search>
+      </label>
+      <a class="compact-cart" href="{% url 'clientes:carrito' %}">
+        Ver carrito <span data-cart-count>0</span>
+      </a>
+    </div>
+
+    <div class="category-tabs" aria-label="Categorías de la carta" data-category-tabs></div>
+
+    <div class="menu-status" data-menu-status>
+      <span class="loader" aria-hidden="true"></span>
+      <p>Consultando la carta del restaurante…</p>
+    </div>
+    <div class="menu-sections" data-menu-sections></div>
+
+    <noscript>
+      <div class="empty-state">
+        <h2>Activa JavaScript para consultar la carta</h2>
+        <p>La carta se obtiene de forma pública desde el catálogo del sistema principal.</p>
+      </div>
+    </noscript>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script defer src="{% static 'clientes/js/carta.js' %}"></script>
+{% endblock %}

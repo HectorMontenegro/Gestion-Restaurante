@@ -1,0 +1,38 @@
+{% extends 'clientes/base_publica.html' %}
+{% load static %}
+
+{% block title %}Mis solicitudes · TICUY{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--requests">
+  <div class="shell page-hero__content">
+    <p class="eyebrow">Seguimiento local</p>
+    <h1>Mis solicitudes</h1>
+    <p>Borradores creados desde este navegador mientras se integra el backend de reservas.</p>
+  </div>
+</section>
+
+<section class="section section--paper" data-reservation-list>
+  <div class="shell">
+    {% include 'clientes/components/estado_integracion.html' with titulo='Estos registros no son reservas confirmadas' detalle='Solo sirven para validar el recorrido visual. TICUY todavía no recibió estos datos ni asignó una mesa.' only %}
+    <div class="request-heading">
+      <div>
+        <p class="eyebrow eyebrow--dark">En este dispositivo</p>
+        <h2>Solicitudes preparadas</h2>
+      </div>
+      <a class="button button--dark" href="{% url 'clientes:reserva' %}">Nueva solicitud</a>
+    </div>
+    <div class="request-list" data-reservation-items></div>
+    <div class="cart-empty" data-reservation-empty hidden>
+      <span class="empty-icon" aria-hidden="true">◇</span>
+      <h2>No hay solicitudes locales.</h2>
+      <p>Prepara tu primera visita y aquí aparecerá su comprobante de demostración.</p>
+      <a class="button button--dark" href="{% url 'clientes:reserva' %}">Preparar una visita</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script defer src="{% static 'clientes/js/reservas.js' %}"></script>
+{% endblock %}
