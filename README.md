@@ -182,7 +182,7 @@ Gestion-Restaurante/
 
 <p align="center">
   <h3> Inicio </h3>
-  <img src="imagenes/inicio.png" alt="Pantalla de acceso del personal de RestaurantOS" width="760">
+  <img src="imagenes/Inicio.png" alt="Inicio para el publico en general" width="760">
 </p>
 
 <p align="center">
